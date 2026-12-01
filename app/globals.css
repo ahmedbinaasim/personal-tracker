@@ -1,0 +1,392 @@
+@import "tailwindcss";
+
+/*
+ * The fox's night forest. Phthalo green is the ground, the baby-blue glow is the one accent
+ * (progress, focus, what is live), and gold only ever means "achieved".
+ */
+/* Dark is the night forest; light is the same forest at dawn. Components only use these tokens. */
+:root {
+  --night: #050d0a;
+  --forest: #0d281b;
+  --phthalo: #123524;
+  --ridge: #1e4430;
+  --ink: #eaf6fc;
+  --dim: #9db7aa;
+  --faint: #5e7a6c;
+  --glow: #89cff0;
+  --glow-hover: #a3daf4;
+  --gold: #c9a961;
+  --clay: #e39a86;
+  --bg-glow: rgba(26, 84, 61, 0.55);
+  --glass-top: rgba(18, 53, 36, 0.66);
+  --glass-bottom: rgba(6, 20, 14, 0.78);
+  --glass-border: rgba(137, 207, 240, 0.16);
+  --glass-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  --glass-inset: rgba(234, 246, 252, 0.06);
+  --panel-bg: rgba(13, 40, 27, 0.72);
+  --field-bg: rgba(5, 13, 10, 0.7);
+  --btn-bg: rgba(18, 53, 36, 0.4);
+  --track: rgba(30, 68, 48, 0.85);
+  --ridge-1: #10301f;
+  --ridge-2: #0b2418;
+  --ridge-3: #06140e;
+  --offline-bg: rgba(42, 23, 18, 0.9);
+  --fox-aura: rgba(26, 84, 61, 0.85);
+  --status-band: transparent;
+  --float-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  --clay-bg: rgba(29, 18, 14, 0.8);
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --night: #edf3ee;
+  --forest: #e3ece5;
+  --phthalo: #d6e6db;
+  --ridge: #c2d5c8;
+  --ink: #0f261b;
+  --dim: #4b665a;
+  --faint: #7b9488;
+  --glow: #23709c;
+  --glow-hover: #2a82b4;
+  --gold: #8a6810;
+  --clay: #b4482f;
+  --bg-glow: rgba(137, 207, 240, 0.32);
+  --glass-top: rgba(255, 255, 255, 0.86);
+  --glass-bottom: rgba(244, 249, 245, 0.92);
+  --glass-border: rgba(35, 112, 156, 0.18);
+  --glass-shadow: 0 14px 40px rgba(20, 60, 40, 0.12);
+  --glass-inset: rgba(255, 255, 255, 0.8);
+  --panel-bg: rgba(255, 255, 255, 0.74);
+  --field-bg: #ffffff;
+  --btn-bg: rgba(255, 255, 255, 0.65);
+  --track: rgba(15, 38, 27, 0.1);
+  --ridge-1: #d4e4d9;
+  --ridge-2: #c6dacd;
+  --ridge-3: #b6cdbf;
+  --offline-bg: rgba(251, 232, 225, 0.94);
+  --fox-aura: rgba(137, 207, 240, 0.4);
+  --status-band: #0f261b;
+  --float-shadow: 0 10px 26px rgba(20, 60, 40, 0.18);
+  --clay-bg: rgba(252, 236, 230, 0.96);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-night: var(--night);
+  --color-forest: var(--forest);
+  --color-phthalo: var(--phthalo);
+  --color-ridge: var(--ridge);
+  --color-ink: var(--ink);
+  --color-dim: var(--dim);
+  --color-faint: var(--faint);
+  --color-glow: var(--glow);
+  --color-gold: var(--gold);
+  --color-clay: var(--clay);
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+}
+
+@layer base {
+  html {
+    background:
+      radial-gradient(90% 40% at 50% 0%, var(--bg-glow) 0%, transparent 70%),
+      var(--night);
+    background-attachment: fixed;
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  body {
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    overscroll-behavior-y: none;
+  }
+  ::selection {
+    background: rgba(137, 207, 240, 0.3);
+  }
+  :focus-visible {
+    outline: 2px solid var(--glow);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+  button {
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    touch-action: manipulation;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+@layer components {
+  /* Display serif for numbers and headings. */
+  .display {
+    font-family: var(--font-display);
+    font-variation-settings: "opsz" 144;
+    font-weight: 480;
+    letter-spacing: -0.015em;
+  }
+  /* The fox card's voice: small italic serif instead of all-caps eyebrows. */
+  .label {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--dim);
+  }
+
+  /* Surfaces: the hero is glass like the fox card; ordinary panels are quieter. */
+  .glass {
+    background: linear-gradient(180deg, var(--glass-top), var(--glass-bottom));
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+    box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-inset);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+  .panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--ridge);
+    border-radius: 16px;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 14px;
+    background: var(--field-bg);
+    color: var(--ink);
+    border: 1px solid var(--ridge);
+    border-radius: 12px;
+    font-size: 16px; /* 16px stops iOS zooming on focus */
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .field::placeholder {
+    color: var(--faint);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--glow);
+    box-shadow: 0 0 0 3px rgba(137, 207, 240, 0.16);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--clay);
+  }
+  textarea.field {
+    resize: vertical;
+    line-height: 1.5;
+  }
+  select.field {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--dim) 50%), linear-gradient(135deg, var(--dim) 50%, transparent 50%);
+    background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 36px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 18px;
+    border-radius: 14px;
+    border: 1px solid var(--ridge);
+    background: var(--btn-bg);
+    font-size: 15px;
+    font-weight: 600;
+    transition: background-color 0.15s, border-color 0.15s, transform 0.1s, opacity 0.15s;
+  }
+  .btn:hover:not(:disabled) {
+    background: var(--phthalo);
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+  }
+  .btn-primary {
+    background: var(--glow);
+    border-color: var(--glow);
+    color: var(--night);
+    box-shadow: 0 0 24px rgba(137, 207, 240, 0.25);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--glow-hover);
+  }
+  .btn-danger {
+    border-color: rgba(227, 154, 134, 0.5);
+    color: var(--clay);
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: rgba(227, 154, 134, 0.12);
+  }
+  .btn-ghost {
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 28px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--ridge);
+    font-size: 13px;
+    color: var(--dim);
+    white-space: nowrap;
+  }
+  .pill[data-on="true"] {
+    border-color: var(--glow);
+    color: var(--ink);
+    background: rgba(137, 207, 240, 0.1);
+  }
+
+  /* Ticks */
+  .tick {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ridge);
+    transition: background-color 0.18s, border-color 0.18s, box-shadow 0.18s;
+  }
+  .tick[data-on="true"] {
+    background: var(--glow);
+    border-color: var(--glow);
+    box-shadow: 0 0 14px rgba(137, 207, 240, 0.45);
+  }
+  .tick svg path {
+    stroke-dasharray: 20;
+    stroke-dashoffset: 20;
+    transition: stroke-dashoffset 0.22s ease-out 0.04s;
+  }
+  .tick[data-on="true"] svg path {
+    stroke-dashoffset: 0;
+  }
+
+  .bar {
+    height: 6px;
+    border-radius: 6px;
+    background: var(--track);
+    overflow: hidden;
+  }
+  .bar > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--glow);
+    transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .bar[data-tone="gold"] > span {
+    background: var(--gold);
+  }
+  .ring-arc {
+    transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .skeleton {
+    background: linear-gradient(90deg, rgba(13, 40, 27, 0.8) 0%, rgba(30, 68, 48, 0.55) 50%, rgba(13, 40, 27, 0.8) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+    border-radius: 16px;
+  }
+  @keyframes shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+
+  @keyframes sheet-in {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* The fox canvas fills its box; before three.js loads, a soft glow holds the space. */
+.fox-host {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.fox-placeholder,
+.fox-host[data-failed="true"] {
+  background: radial-gradient(closest-side, rgba(137, 207, 240, 0.22), rgba(137, 207, 240, 0) 70%);
+}
+
+/* Safety net: if scripts never run, the launch screen still gets out of the way. */
+.splash {
+  animation: splash-failsafe 0.4s 6s forwards;
+}
+@keyframes splash-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* The iPhone home-screen app always draws white status-bar text, so light mode keeps a dark band behind it. */
+.status-band {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: env(safe-area-inset-top);
+  background: var(--status-band);
+  z-index: 80;
+  pointer-events: none;
+}
